@@ -1,0 +1,8 @@
+{
+  "name": "Remix Shampavi Premananthan Portfolio",
+  "description": "Interactive, modern AI undergraduate portfolio for Shampavi Premananthan with live project demos, neural particle visuals, research highlights, and responsive interactive showcases.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
