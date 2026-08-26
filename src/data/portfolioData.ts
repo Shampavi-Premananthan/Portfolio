@@ -2,7 +2,7 @@ import { Project, Publication, SkillCategory, LeadershipRole, EducationInfo } fr
 import lumiAiImg from '../assets/images/lumi_ai_showcase_1786983203795.jpg';
 import quantisImg from '../assets/images/quantis_forecast_showcase_1786983220381.jpg';
 import mineralImg from '../assets/images/mineral_rock_identifier_1786983167596.jpg';
-import profileImg from '../assets/images/profile.jpg';
+import profileImg from '../assets/images/Profile.jpeg';
 
 export const PERSONAL_INFO = {
   name: 'Shampavi Premananthan',

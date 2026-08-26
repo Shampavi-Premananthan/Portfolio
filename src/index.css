@@ -64,6 +64,34 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Premium official name gradient — Space Grotesk font + animated shimmer */
+.name-gradient-premium {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(
+    110deg,
+    #e0f2fe 0%,
+    #7dd3fc 20%,
+    #38bdf8 40%,
+    #818cf8 65%,
+    #c084fc 85%,
+    #f0abfc 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: name-shimmer 4s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+}
+
+@keyframes name-shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+
 .gradient-text-emerald {
   background: linear-gradient(135deg, #34d399 0%, #22d3ee 100%);
   -webkit-background-clip: text;

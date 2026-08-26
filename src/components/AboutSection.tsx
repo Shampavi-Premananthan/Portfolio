@@ -21,39 +21,6 @@ import {
 } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
-  const [customPhoto, setCustomPhoto] = useState<string | null>(PERSONAL_INFO.profilePhoto || null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  // Load persisted photo if available
-  useEffect(() => {
-    const saved = localStorage.getItem('shampavi_portfolio_photo');
-    if (saved) {
-      setCustomPhoto(saved);
-    }
-  }, []);
-
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const result = event.target?.result as string;
-        setCustomPhoto(result);
-        try {
-          localStorage.setItem('shampavi_portfolio_photo', result);
-        } catch {
-          // In case of quota exceed
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleRemovePhoto = () => {
-    setCustomPhoto(PERSONAL_INFO.profilePhoto || null);
-    localStorage.removeItem('shampavi_portfolio_photo');
-  };
-
   return (
     <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
       {/* Section Subheading */}
@@ -65,29 +32,17 @@ export const AboutSection: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left Column: Portrait Presentation & Photo Control */}
         <div className="lg:col-span-5 relative group">
-          {/* Ambient Glows */}
-          <div className="absolute -inset-2 bg-gradient-to-r from-cyan-500/25 via-indigo-500/20 to-purple-500/25 rounded-3xl blur-xl opacity-70 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
+          {/* Ambient Glows removed as requested */}
           
           <div className="glass-card rounded-3xl p-4 sm:p-5 border border-cyan-500/30 shadow-2xl relative overflow-hidden bg-[#090e1a]/95 backdrop-blur-xl">
-            {/* Top decorative bar */}
-            <div className="flex items-center justify-between pb-3 px-1 border-b border-slate-800/80 mb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                <span className="text-xs font-mono text-slate-400 ml-1.5">researcher-identity.card</span>
-              </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-[10px] font-mono text-cyan-300">
-                AI Undergraduate
-              </span>
-            </div>
+            {/* Top decorative bar removed as requested */}
 
             {/* Main Portrait / Avatar Box */}
             <div className="relative aspect-[3/4] sm:aspect-[4/5] rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/80 shadow-inner flex flex-col items-center justify-center p-6 text-center">
-              {customPhoto ? (
+              {PERSONAL_INFO.profilePhoto ? (
                 <>
                   <img
-                    src={customPhoto}
+                    src={PERSONAL_INFO.profilePhoto}
                     alt={PERSONAL_INFO.name}
                     className="w-full h-full object-cover object-top"
                   />
@@ -115,50 +70,13 @@ export const AboutSection: React.FC = () => {
                     <p className="text-[11px] text-slate-400 font-mono">Machine Learning & Computer Vision</p>
                   </div>
 
-                  {/* Upload button trigger */}
-                  <div className="pt-2">
-                    <button
-                      onClick={() => fileInputRef.current?.click()}
-                      className="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-300 text-xs font-mono flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-cyan-500/10"
-                    >
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>Upload Your Photo</span>
-                    </button>
-                  </div>
                 </div>
               )}
-
-              {/* Hidden file input */}
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                onChange={handleImageUpload}
-                className="hidden"
-              />
 
               {/* Badges Overlay at bottom */}
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
                 <div className="px-3 py-1.5 rounded-xl bg-slate-950/90 backdrop-blur-md border border-cyan-500/30 text-[11px] font-mono text-cyan-300">
                   <span className="font-semibold">{PERSONAL_INFO.name}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  {customPhoto && (
-                    <button
-                      onClick={handleRemovePhoto}
-                      title="Remove photo"
-                      className="p-1.5 rounded-xl bg-red-950/80 border border-red-500/30 text-red-300 hover:text-red-200 transition-all cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                  <button
-                    onClick={() => fileInputRef.current?.click()}
-                    title={customPhoto ? "Change Photo" : "Upload Photo"}
-                    className="p-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-slate-300 hover:text-cyan-300 transition-all cursor-pointer"
-                  >
-                    <Upload className="w-3.5 h-3.5" />
-                  </button>
                 </div>
               </div>
             </div>

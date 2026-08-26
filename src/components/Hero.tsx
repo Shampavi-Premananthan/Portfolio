@@ -68,10 +68,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenTerminal }) => {
                 <span className="text-indigo-400 font-semibold">{PERSONAL_INFO.institution}</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white tracking-tight leading-[1.15]">
-                Hi, I'm{' '}
-                <span className="gradient-text-cyan">
-                  {PERSONAL_INFO.name}
+              <h1 className="text-[2.6rem] xs:text-5xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight leading-[1.1]" style={{fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif"}}>
+                <span className="text-white">Hi, I'm</span>
+                <span className="block name-gradient-premium mt-0.5">
+                  Shampavi
+                </span>
+                <span className="block name-gradient-premium">
+                  Premananthan
                 </span>
               </h1>
 
